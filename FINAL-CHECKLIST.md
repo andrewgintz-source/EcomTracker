@@ -11,8 +11,8 @@
 - [x] Three actual diagram types available: sequence and state in STUDY-GUIDE.md, ER below
 
 ## Still required before submission
-- [ ] Publish an instructor-accessible website from this repository and verify the live link.
-- [ ] Give the instructor access to this private GitHub repository, or choose to make it public.
+- [x] Publish the website with GitHub Pages (user confirmed the original live deployment).
+- [x] Make the GitHub repository public (completed by the user).
 - [ ] Complete the actual Week 7–10 development record below, using course dates and real commits.
 - [ ] Complete remaining course check-ins.
 - [ ] Message the instructor on Canvas before Week 10 with final-only or final-plus-midterm-retake choice. The retake replaces the original midterm score.
@@ -21,9 +21,9 @@
 - [ ] Practice drawing the diagrams and explaining the project without notes or AI.
 
 ## Hosting status
-The ChatGPT-hosted preview was published privately, separately from GitHub. It is not yet a verified instructor-accessible publication from this repository. The available GitHub connector can edit files but cannot configure Pages. Browser access to Pages settings was blocked by being signed out. No repository visibility changes have been made.
+Public GitHub Pages site: https://andrewgintz-source.github.io/EcomTracker/
 
-For GitHub Pages, open this repository's Settings > Pages. If branch deployment is available, select main and /(root), save, wait for publication, and use the URL GitHub reports. If GitHub says your plan cannot publish from a private repository, decide whether to make this class repository public or use a hosting provider that supports your private GitHub repository. Do not submit a guessed URL. Verify the site while signed out and check that its example, saving, loading, and deletion work.
+The original live deployment was confirmed by the user. The earlier private ChatGPT preview is separate. The upgrade uses the same repository and Pages configuration.
 
 ## Third diagram: ER diagram — saved data structure
 This shows the shape of one saved product record rather than navigation or event order. There is one entity type and no relationship to another entity. This is browser storage, not a SQL database. The array can contain many records with unique IDs.
@@ -38,10 +38,13 @@ erDiagram
     number shipping
     integer orders
     number ads
+    number feeRate
+    number fixedFee
+    number extra
   }
 ```
 
-price, cost, and shipping are per unit/order. ads is the total for all orders. Totals and margin are calculated from these values; they are not saved fields. JSON.stringify converts the array into text under profitcheck-products-v1; JSON.parse restores it.
+price, cost, and shipping are per unit/order. ads and extra are totals for all orders. feeRate is a percentage; fixedFee is per order. Totals and margin are calculated from these values; they are not saved fields. JSON.stringify converts the array into text under profitcheck-products-v1; JSON.parse restores it.
 
 Use this ER diagram along with the sequence and state diagrams from STUDY-GUIDE.md as your three different extra diagram types. The wireframe description there is optional practice, not a completed drawn diagram.
 
@@ -58,16 +61,16 @@ Do not invent weekly progress. Initial implementation was built together on Nove
 For each week, draw every page/view present, user actions, browser storage if present, and the hosting service. Mark additions and include one or two sentences explaining why. This is a single-page app: the calculator, results, and comparison table are sections, not separate pages.
 
 ## Verification record
-The previously tested source remains unchanged at this audit. Checks covered the $130 example, break-even, zero revenue, decimal currency, browser save persistence, loading, and deletion. Mobile styling exists; a separate phone-size browser test has not been recorded.
+See UPGRADE-NOTES.md for the checks completed on the new version. Run node test.js to repeat the calculation tests.
 
 ## Demonstration script
-1. Open the website and click Load example.
-2. Explain why revenue is $300 and costs are $170, leaving $130 profit.
-3. Save the result and refresh; show that it remains in the table.
-4. Load the saved record, change ad spend to $200, and calculate again. Profit becomes -$20.
-5. Save that scenario and compare it with the first one.
-6. Delete the extra scenario.
-7. Explain which file defines structure, which controls appearance, and which handles behavior.
+1. Click Load example: $3,900 revenue minus $2,397 expenses gives $1,503 profit.
+2. Explain the $147 fees: $117 percentage fee plus $30 fixed fees.
+3. Save and refresh; the scenario remains.
+4. Edit that scenario, change price to $40, calculate and update: $1,600 profit, still one record.
+5. Try +25% with the slider: $50 price and $2,570 profit at unchanged orders. Apply it and save a separate scenario.
+6. Search, sort, export, or delete and undo that scenario.
+7. Explain HTML structure, CSS appearance, JavaScript behavior, and browser localStorage.
 
 ## AI-use and understanding record
 AI generated the initial code and study materials. Andrew should fill out this section with his own experience after reviewing the code:
