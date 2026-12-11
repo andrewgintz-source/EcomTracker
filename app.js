@@ -146,8 +146,31 @@ if (typeof document !== 'undefined') {
     if (persist(next)) {editingId=id;editLabel();byId('save').disabled=true;set('save','Saved');say((exists?'Updated ':'Saved ')+saved.name+'.');}
   }
   byId('save').addEventListener('click',()=>save());byId('save-copy').addEventListener('click',()=>save(true));
+  // The chart uses the same calculated results as the table; nothing extra is stored.
+  function renderProfitChart(scored) {
+    const list=byId('profit-bars');
+    list.replaceChildren();
+    byId('chart-empty').hidden=scored.length>0;
+    byId('chart-content').hidden=scored.length===0;
+    const maximum=Math.max(1,...scored.map(item=>Math.abs(item.r.profit)));
+    [...scored].sort((a,b)=>b.r.profit-a.r.profit).forEach(({data,r})=>{
+      const row=document.createElement('li');
+      const heading=document.createElement('div');heading.className='chart-label';
+      const name=document.createElement('span');name.textContent=data.name;
+      const amount=document.createElement('strong');
+      amount.textContent=money(r.profit)+(r.profit<0?' loss':r.profit>0?' profit':' break-even');
+      amount.className=r.profit<0?'negative':r.profit>0?'positive':'';
+      heading.append(name,amount);
+      const track=document.createElement('div');track.className='chart-track';track.setAttribute('aria-hidden','true');
+      const bar=document.createElement('span');bar.className='chart-bar '+(r.profit<0?'chart-loss':'chart-profit');
+      const width=Math.abs(r.profit)/maximum*50;
+      bar.style.width=width+'%';bar.style.left=(r.profit<0?50-width:50)+'%';
+      track.append(bar);row.append(heading,track);list.append(row);
+    });
+  }
   function renderProducts() {
     const scored=products.map(data=>({data,r:calculate(data)}));
+    renderProfitChart(scored);
     set('summary-count',products.length);set('summary-positive',scored.filter(x=>x.r.profit>0).length);
     set('summary-profit',scored.length ? money(Math.max(...scored.map(x=>x.r.perOrder))) : '—');
     const margins=scored.map(x=>x.r.margin).filter(m=>m!==null);
