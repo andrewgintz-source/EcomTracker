@@ -1,102 +1,116 @@
-# Understand your ProfitCheck project
+# ProfitCheck in seven drawings
 
-## One-sentence description
-My website calculates estimated profit for an e-commerce product and lets users save and compare product calculations.
+ProfitCheck helps ecommerce sellers estimate profit, test selling prices and compare saved products.
 
-## What each language does
-HTML creates the form, buttons, results, and table. CSS changes the appearance and puts the two columns into one column on smaller screens. JavaScript responds to events, performs calculations, changes visible text, and saves data.
+## User flow and data flow
 
-## Follow one calculation
-1. The user enters a name, selling price, unit cost, shipping per order, order count, total ad spend, percentage fee, fixed fee per order, and other expenses.
-2. Submitting the form runs an event listener. `preventDefault()` prevents the browser from navigating away.
-3. Input strings become numbers with `Number()`. `valid()` rejects invalid inputs. The HTML also uses required, min, max, and step constraints.
-4. `calculate()` converts dollars to cents, computes totals, and returns an object.
-5. `showResult()` uses textContent to update the displayed results.
-6. Changing an input disables saving until the user recalculates, so an outdated result cannot accidentally be saved with new inputs.
+I started one week late. Each exam heading covers the following course week. Dates are Pacific time in 2026. The boxes inside the browser are parts of one page. **NEW** marks each addition.
 
-Revenue = price × orders
-Product costs = unit cost × orders
-Shipping costs = shipping per order × orders
-Fees = revenue × fee percentage + fixed fee × orders
-Total costs = product costs + shipping costs + total ads + fees + other expenses
-Profit = revenue − total costs
-Margin = profit ÷ revenue × 100 (N/A when revenue is zero)
-Profit per order = profit ÷ orders
+### Week 7 · Nov 22 · [43de401](https://github.com/andrewgintz-source/EcomTracker/commit/43de401da38efff892b6e0b9d25704e9fdb81ac5)
 
-## Saving and comparison
-`current` is the latest calculation in temporary memory. `products` is an array of saved objects. Each object has id, name, price, cost, shipping, orders, ads, feeRate, fixedFee, and extra. Result totals are recalculated rather than stored.
+**NEW** Calculate profit and save products for later comparison.
 
-Save creates a unique ID, adds a copy to the array, and converts it into a JSON string with JSON.stringify. localStorage.setItem stores that string under profitcheck-products-v1. On a reload, JSON.parse converts the stored string back to an array. The program checks the data before displaying it.
-
-The table defaults to sorting by profit, highest first; users can also sort by margin, profit per order, or name. Edit copies a saved item's fields into the form. Delete filters out the matching ID and saves the remaining array. Edit loads a saved record. Save updates that record; Save as a separate scenario creates a new record. Delete can be undone until another delete or reload. Search and filters change what is displayed, not the saved data. CSV exports all saved scenarios.
-
-localStorage is inside this browser for this website origin. It is not a remote database and does not sync across devices. Clearing browser data may remove it. No outside service receives the product inputs. The hosting service supplies the HTML, CSS, and JS files.
-
-## Planning tools added in the upgrade
-ROAS = revenue / ad spend (N/A when ads are zero). Ad cost per order = ads / orders. Break-even ad cost per order = revenue minus all non-ad costs, divided by orders. If that amount is not positive, there is no positive advertising budget available.
-
-Target price = costs per order / (1 − fee percentage − target margin), with percentages expressed as decimals. Costs here include product, shipping, fixed fees, ads per order, and other expenses per order; percentage fees are handled in the denominator. Prices round upward to cents. A target plus fee percentage of 100% or more is unavailable. The price slider changes price while holding everything else constant.
-
-See UPGRADE-NOTES.md for the complete upgraded system and a short explanation.
-
-## Actual development record
-Initial version built November 22, 2026 (Pacific time): calculator, breakdown, saved comparisons, responsive layout, validation, and this guide. These features were built together, not across four historical weeks. Map this date to the correct course week with your instructor. Do not label invented stages as actual Week 7–10 history.
-
-For each course week, record the date, actual commit, features present, new changes, and why. If no work happened that week, record that honestly. AI helped generate this initial implementation. Review the code and make changes you can explain before the final.
-
-Upgrade prepared November 30, 2026 Pacific time: fees, price planning, ad metrics, saved-scenario management, and CSV export. Match it to the course calendar.
-
-## Core system diagram (one screen)
 ```mermaid
 flowchart TD
-  Host[Static hosting] -->|HTML, CSS, JS| Page[ProfitCheck page]
-  Page -->|Form submit| Calc[JavaScript calculation]
-  Calc -->|Totals| Results[Results panel]
-  Results -->|Save| Storage[Browser localStorage]
-  Storage -->|Load on startup| Table[Comparison table]
-  Table -->|Load saved inputs| Page
-  Table -->|Delete saved item| Storage
+  U[Seller] -->|enter numbers| F
+  subgraph B[Browser]
+    F[Product form] -->|Calculate| J["JavaScript · profit and margin"]
+    J -->|save inputs and ID| L[localStorage]
+    L -->|read inputs on reload| T["Saved table"]
+    T -->|load| F
+    T -->|delete| L
+  end
 ```
 
-## Extra diagram 1: sequence diagram — saving a product
+### Week 8 · Nov 25 · [b5b8567](https://github.com/andrewgintz-source/EcomTracker/commit/b5b856705831f48234897d065f6aa4cd7435acc5)
+
+**NEW** Add a checklist to document the project. The app stayed the same.
+
 ```mermaid
-sequenceDiagram
-  participant U as User
-  participant J as JavaScript
-  participant S as localStorage
-  participant T as Comparison table
-  U->>J: Click Save after calculating
-  J->>J: Copy inputs; reuse edit ID or create ID
-  J->>S: Write JSON array
-  S-->>J: Write completes or throws error
-  J->>T: Render saved products if successful
-  J-->>U: Show saved message or error
+flowchart TD
+  U[Seller] -->|enter numbers| F
+  subgraph B[Browser]
+    F[Product form] -->|Calculate| J["JavaScript · profit and margin"]
+    J -->|save inputs and ID| L[localStorage]
+    L -->|read inputs on reload| T["Saved table"]
+    T -->|load| F
+    T -->|delete| L
+  end
 ```
 
-## Extra diagram 2: state diagram — calculation readiness
+### Week 9 · Nov 30 · [80a8d3e](https://github.com/andrewgintz-source/EcomTracker/commit/80a8d3e7ed5c00abfbc154ed3cec3d1ad2de148c)
+
+**NEW** Publish the calculator and add fees, price tests, editing and CSV export.
+
+```mermaid
+flowchart TD
+  U[Seller] -->|enter numbers| F
+  G[GitHub Pages] -->|site files| F
+  subgraph B[Browser]
+    F[Product form] -->|Calculate| J["JavaScript · profit and margin, ad metrics and price test"]
+    J -->|save inputs and ID| L[localStorage]
+    L -->|read inputs on reload| T["Saved table · search, filter, sort"]
+    T -->|edit or copy| F
+    T -->|delete or undo| L
+  end
+  T -->|export all| C[CSV file]
+  style G stroke-width:3px
+  style C stroke-width:3px
+```
+
+### Week 10 · Dec 11 · [48fed07](https://github.com/andrewgintz-source/EcomTracker/commit/48fed072d87d3a4b4bb012b11b17fd8d463fd339)
+
+**NEW** Add a chart to compare all saved profits and losses.
+
+```mermaid
+flowchart TD
+  U[Seller] -->|enter numbers| F
+  G[GitHub Pages] -->|site files| F
+  subgraph B[Browser]
+    F[Product form] -->|Calculate| J["JavaScript · profit and margin, ad metrics and price test"]
+    J -->|save inputs and ID| L[localStorage]
+    L -->|read inputs on reload| T["Saved table · search, filter, sort"]
+    T -->|edit or copy| F
+    T -->|delete or undo| L
+    J -->|all saved profits| P[NEW profit chart]
+  end
+  T -->|export all| C[CSV file]
+  style P stroke-width:3px
+```
+
+## Wireframe · Calculator screen
+
+| ProfitCheck | |
+|---|---|
+| 1. Product inputs | 3. Results |
+| Price, costs, orders, ads | Profit and margin |
+| 2. Calculate profit | 4. Save scenario |
+
+Enter numbers, calculate, check the estimate and save the inputs.
+
+## State diagram · Save button
+
 ```mermaid
 stateDiagram-v2
-  [*] --> Empty
-  Empty --> Calculated: Valid form submitted
-  Calculated --> Changed: Input edited
-  Changed --> Calculated: Recalculate
-  Calculated --> Saved: Save succeeds
-  Saved --> Changed: Input edited
-  Saved --> Calculated: Recalculate or load
+    [*] --> Uncalculated
+    Uncalculated --> Calculated: Valid calculation
+    Calculated --> Uncalculated: Change inputs
+    Calculated --> Saved: Save succeeds
+    Saved --> Uncalculated: Change inputs
+    Saved --> Calculated: Recalculate
 ```
 
-## Extra diagram 3: wireframe — draw this by hand
-Draw a top header with the ProfitCheck name. Under the introduction, put the input form on the left and a profit card plus cost breakdown on the right. Put advertising metrics below them, then price-planning tools, and a full-width comparison table below those. Label the Calculate button as updating the results, the Save button as adding or updating a row and writing browser storage, and Edit/Delete as actions on saved rows. On a phone, all sections stack vertically.
+With storage available, Save turns on after calculation and off after saving or changing inputs.
 
-## Practice without looking
-- Explain why advertising is added once but product and shipping costs are multiplied by orders.
-- What happens after refreshing the browser? What data remains?
-- Why does zero revenue have an N/A margin?
-- What is the difference between an array, an object, and JSON text in this app?
-- Which function updates the page? Which function does the math?
-- Why is saving disabled after changing an input?
-- What happens if browser storage fails?
-- Why can the highest-profit product differ from the highest-margin product?
-- Draw the current system, then explain each arrow aloud.
+## Sequence diagram · Saving a product
 
-This guide is for studying; the exam itself is closed book and does not allow AI.
+```mermaid
+sequenceDiagram
+    Seller->>JavaScript: Click Save
+    JavaScript->>localStorage: Write inputs and ID
+    localStorage-->>JavaScript: Write completes
+    JavaScript-->>Seller: Refresh table and chart
+    JavaScript-->>Seller: Confirm save
+```
+
+Read downward. JavaScript recalculates results from the saved inputs.

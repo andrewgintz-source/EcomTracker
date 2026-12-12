@@ -1,9 +1,9 @@
-# ProfitCheck upgrade — November 30, 2026 (Pacific time)
+# Pricing and comparison tools · November 30, 2026
 
-## The easiest explanation to remember
-**Enter → Calculate → Plan → Save.**
+USD, one unit per order, entered actual selling price. Fees are estimated on total revenue, rounded to cents, plus a fixed fee for each order. Taxes, refunds, and unentered costs are excluded. Advertising metrics use all entered orders, not attributed conversions. What-if prices and target prices assume unchanged sales volume and spend. No live store integrations or remote database.
 
-I improved the calculator to include fees and other expenses. I added tools to test prices and find break-even points. Users can edit, search, filter, and export saved product scenarios.
+## Verified example
+Price $39; product cost $10; shipping $4; 100 orders; $800 ads; 3% fee plus $0.30/order; $50 other expenses. Revenue $3,900; fees $147; total costs $2,397; profit $1,503; margin 38.5%; ROAS 4.875. Break-even price $23.51; price for a 30% margin $34.03.
 
 ## What changed
 - Added fee percentage, fee per order, and total other expenses.
@@ -18,32 +18,33 @@ I improved the calculator to include fees and other expenses. I added tools to t
 ## What stayed simple
 One webpage. HTML, CSS, JavaScript. Data stays in browser localStorage. GitHub Pages only serves the files. No accounts, APIs, or store integrations.
 
-## Three questions you should be able to answer
-1. Why did adding fees lower profit? Fees increase expenses.
-2. What does the price slider change? Only price; orders, costs, and ads stay the same.
-3. Where do saved products go? Into this browser's localStorage as JSON text.
+## Calculation steps
+1. The user enters a name, selling price, unit cost, shipping per order, order count, total ad spend, percentage fee, fixed fee per order, and other expenses.
+2. Submitting the form runs an event listener. `preventDefault()` prevents the browser from navigating away.
+3. Input strings become numbers with `Number()`. `valid()` rejects invalid inputs. The HTML also uses required, min, max, and step constraints.
+4. `calculate()` converts dollars to cents, computes totals, and returns an object.
+5. `showResult()` uses textContent to update the displayed results.
+6. Changing an input disables saving until the user recalculates, so an outdated result cannot accidentally be saved with new inputs.
 
-## Current diagram to practice
-This is the upgraded system, not proof of which course week it belongs to.
+Revenue = price × orders
+Product costs = unit cost × orders
+Shipping costs = shipping per order × orders
+Fees = revenue × fee percentage + fixed fee × orders
+Total costs = product costs + shipping costs + total ads + fees + other expenses
+Profit = revenue − total costs
+Margin = profit ÷ revenue × 100 (N/A when revenue is zero)
+Profit per order = profit ÷ orders
 
-```mermaid
-flowchart TD
-  G[GitHub Pages] -->|Website files| F[Product form]
-  U[User] -->|Enter inputs| F
-  F -->|Calculate in JavaScript| R[Results]
-  R -->|Test a price| P[Price planner]
-  P -->|Use price| F
-  R -->|Save inputs| S[(Browser localStorage)]
-  S -->|Read saved inputs| L[Saved scenarios]
-  L -->|Edit| F
-  L -->|Delete or undo| S
-  L -->|Export| C[CSV download]
-```
+## Saving and comparison
+`current` is the latest calculation in temporary memory. `products` is an array of saved objects. Each object has id, name, price, cost, shipping, orders, ads, feeRate, fixedFee, and extra. Result totals are recalculated rather than stored.
 
-## Checks completed
-- Node syntax check and calculation tests in test.js: old-record defaults, cents, fees, zero revenue/ad spend, break-even, input validation, CSV escaping, and 60 target-price combinations.
-- Browser preview: example math, save and reload, edit existing record without increasing the count, separate copy, price slider/application, delete and undo, search with no matches, export action, and impossible target margin message.
-- Desktop layout inspected. Dedicated phone-size browser testing has not been completed.
+Save creates a unique ID, adds a copy to the array, and converts it into a JSON string with JSON.stringify. localStorage.setItem stores that string under profitcheck-products-v1. On a reload, JSON.parse converts the stored string back to an array. The program checks the data before displaying it.
 
-## Weekly record
-Match this upgrade to the actual course week. Keep earlier weekly diagrams aligned with actual evidence. This document records AI-assisted work, not proof that you already understand it; practice explaining it yourself.
+The table defaults to sorting by profit, highest first; users can also sort by margin, profit per order, or name. Edit copies a saved item's fields into the form. Delete filters out the matching ID and saves the remaining array. Edit loads a saved record. Save updates that record; Save as a separate scenario creates a new record. Delete can be undone until another delete or reload. Search and filters change what is displayed, not the saved data. CSV exports all saved scenarios.
+
+localStorage is inside this browser for this website origin. It is not a remote database and does not sync across devices. Clearing browser data may remove it. No outside service receives the product inputs. The hosting service supplies the HTML, CSS, and JS files.
+
+## Planning tools added in the upgrade
+ROAS = revenue / ad spend (N/A when ads are zero). Ad cost per order = ads / orders. Break-even ad cost per order = revenue minus all non-ad costs, divided by orders. If that amount is not positive, there is no positive advertising budget available.
+
+Target price = costs per order / (1 − fee percentage − target margin), with percentages expressed as decimals. Costs here include product, shipping, fixed fees, ads per order, and other expenses per order; percentage fees are handled in the denominator. Prices round upward to cents. A target plus fee percentage of 100% or more is unavailable. The price slider changes price while holding everything else constant.

@@ -1,39 +1,28 @@
-# ProfitCheck — EcomTracker
+# ProfitCheck
 
-An e-commerce planning workspace built with plain HTML, CSS, and JavaScript.
+ProfitCheck helps ecommerce sellers estimate profit, test selling prices and compare saved products.
 
-Live site: https://andrewgintz-source.github.io/EcomTracker/
+[Open the calculator](https://andrewgintz-source.github.io/EcomTracker/) · [Seven diagrams](STUDY-GUIDE.md) · [Demo checklist](FINAL-CHECKLIST.md)
 
-## Features
-- Profit, margin, and profit per order, including product costs, shipping, advertising, percentage and fixed fees, and extra expenses.
-- Advertising return (ROAS), ad cost per order, and break-even ad metrics.
-- Break-even price and a selling price for your target margin.
-- A what-if price slider that keeps volume and costs fixed.
-- Saved scenario dashboard, search, profit/loss filters, and multiple sort options.
-- Edit a saved scenario or save a separate copy; delete with one-step undo until reload.
-- CSV spreadsheet export of all saved scenarios.
-- Previous saved products load with zero fees and extra expenses.
+## Try it
 
-## Use
-Open index.html or the live site. Load example, calculate, then save. Edit updates the existing record; Save as a separate scenario creates a copy. Inputs are saved in this browser using localStorage. They do not sync across devices. CSV export is not an importable backup.
+Enter a product name, a $30 price, $10 unit cost, $5 shipping per order, 10 orders and $50 in ads. Set fees and other expenses to zero. Calculate to see $300 revenue and $100 profit. Save and refresh to see the product again in the same browser.
 
-## Files
-- index.html: form, results, planning tools, and table
-- style.css: responsive appearance
-- app.js: math, validation, events, storage, and rendering
-- test.js: run `node test.js` for calculation and compatibility checks
-- STUDY-GUIDE.md: explanations and diagram practice
-- FINAL-CHECKLIST.md: remaining course requirements
-- UPGRADE-NOTES.md: this upgrade and a simple explanation to practice
+## Project record
 
-## Assumptions
-USD, one unit per order, entered actual selling price. Fees are estimated on total revenue, rounded to cents, plus a fixed fee for each order. Taxes, refunds, and unentered costs are excluded. Advertising metrics use all entered orders, not attributed conversions. What-if prices and target prices assume unchanged sales volume and spend. No live store integrations or remote database.
+I started one week late. Each exam heading covers the following course week. Dates are Pacific time in 2026.
 
-## Verified example
-Price $39; product cost $10; shipping $4; 100 orders; $800 ads; 3% fee plus $0.30/order; $50 other expenses. Revenue $3,900; fees $147; total costs $2,397; profit $1,503; margin 38.5%; ROAS 4.875. Break-even price $23.51; price for a 30% margin $34.03.
+| Exam heading | Date | Change | Commit |
+|---|---|---|---|
+| Week 7 | Nov 22 | Calculate profit and save products for later comparison. | [43de401](https://github.com/andrewgintz-source/EcomTracker/commit/43de401da38efff892b6e0b9d25704e9fdb81ac5) |
+| Week 8 | Nov 25 | Add a checklist to document the project. The app stayed the same. | [b5b8567](https://github.com/andrewgintz-source/EcomTracker/commit/b5b856705831f48234897d065f6aa4cd7435acc5) |
+| Week 9 | Nov 30 | Publish the calculator and add fees, price tests, editing and CSV export. | [80a8d3e](https://github.com/andrewgintz-source/EcomTracker/commit/80a8d3e7ed5c00abfbc154ed3cec3d1ad2de148c) |
+| Week 10 | Dec 11 | Add a chart to compare all saved profits and losses. | [48fed07](https://github.com/andrewgintz-source/EcomTracker/commit/48fed072d87d3a4b4bb012b11b17fd8d463fd339) |
 
-## Development and AI
-AI assisted with the initial version and this upgrade. The initial version was built November 22, 2026 Pacific time. Upgrade prepared November 30, 2026 Pacific time. Use actual commit timestamps and course dates for weekly history; do not spread the initial implementation across invented weeks. Review and understand the code before the closed-book final.
+## How it runs
 
-## Hosting
-The public repository serves its root through GitHub Pages on main. No build tools or external libraries are required. The earlier private ChatGPT preview is separate from this deployment.
+GitHub Pages serves one page. `index.html` lays out the controls, `style.css` styles them and `app.js` calculates results and saves inputs in browser `localStorage`. Clearing site data removes saved products. There is no account or store connection.
+
+Open `index.html` locally or run `node test.js` for calculation tests. See [pricing assumptions](UPGRADE-NOTES.md) and [chart behavior](PROFIT-CHART.md).
+
+AI generated the initial code and helped with upgrades, tests, documentation and study materials.

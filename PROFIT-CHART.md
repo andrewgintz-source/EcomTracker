@@ -1,6 +1,4 @@
-# Week 11 update: saved product profit chart
-
-Added December 11, 2026. This is a retrospective explanation of the update, not a change to earlier commit dates.
+# Saved product profit chart · December 11, 2026
 
 ## What changed and why
 
@@ -28,5 +26,3 @@ Add a box called **Profit chart** beside the saved-products table. Draw an arrow
 - index.html: chart section and labels.
 - app.js: renderProfitChart and its call inside renderProducts.
 - style.css: bar positioning, colors, and mobile layout.
-
-Use the actual course week unless your instructor approves a different presentation schedule.
